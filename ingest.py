@@ -3,7 +3,7 @@
 from rag import ingest_data
 
 if __name__ == "__main__":
-    ingest_data(data_dir="../data")
+    ingest_data(data_dir="./data")
 
 
 
