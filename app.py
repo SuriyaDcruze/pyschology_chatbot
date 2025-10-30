@@ -189,6 +189,12 @@ async def transcribe(file: UploadFile = File(...)):
     return {"text": "transcription-placeholder"}
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=5000)
+    # Read PORT from environment or .env (via load_dotenv above). Defaults to 8000 locally.
+    port_str = os.environ.get("PORT", "8000")
+    try:
+        port = int(port_str)
+    except ValueError:
+        port = 8000
+    uvicorn.run(app, host="0.0.0.0", port=port)
 
 
